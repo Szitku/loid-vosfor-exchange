@@ -11,8 +11,8 @@ const processArcaneSalesData = (statistics, arcane) => {
   const maxed = summarizeRankSales(statistics, arcane.maxRank);
 
   const valuation = (prices, divisor) => {
-    const avg = prices.average ?? 0;
-    const perCopy = divisor > 0 ? avg / divisor : 0;
+    const avg = prices.average;
+    const perCopy = avg != null && divisor > 0 ? avg / divisor : 0;
     return {
       average: avg,
       volume: prices.volume || 0,

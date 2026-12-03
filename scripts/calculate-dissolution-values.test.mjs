@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import calculateDissolutionValues from "../src/util/calculateDissolutionValues.js";
 import calculatePackValues from "../src/util/calculatePackValues.js";
+import processArcaneSalesData from "../src/util/processArcaneSalesData.js";
 
 const packs = [{ id: "target", vosforCost: 200, packValue: 20 }];
 const makeArcane = (maxRank = 5) => ({
@@ -74,4 +75,17 @@ test("all input/output rank combinations normalize pack returns only once", () =
       );
     }
   }
+});
+
+test("processArcaneSalesData keeps average null when no sales are reported", () => {
+  const processed = processArcaneSalesData(
+    { payload: { statistics_closed: { "48hours": [] } } },
+    { id: "arcane_warmth", name: "Arcane Warmth", weight: 0.1, maxRank: 5 },
+  );
+  assert.equal(processed.valuations.unranked.average, null);
+  assert.equal(processed.valuations.unranked.volume, 0);
+  assert.equal(processed.valuations.unranked.weightedValue, 0);
+  assert.equal(processed.valuations.maxed.average, null);
+  assert.equal(processed.valuations.maxed.volume, 0);
+  assert.equal(processed.valuations.maxed.weightedValue, 0);
 });

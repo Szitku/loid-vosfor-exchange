@@ -48,7 +48,7 @@ export default function ArcaneValuesSection({
   const processedArcanes = useMemo(() => {
     let arcanes = rawCollectionArcanes.map((arcane) => ({
       ...arcane,
-      avgPlatinum: arcane.valuations?.[strategy]?.average ?? 0,
+      avgPlatinum: arcane.valuations?.[strategy]?.average ?? null,
       weightedValue: excludedArcaneIds.has(arcane.id)
         ? 0
         : (arcane.valuations?.[strategy]?.weightedValue ?? 0),

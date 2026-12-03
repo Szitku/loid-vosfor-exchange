@@ -65,8 +65,10 @@ export default {
     try {
       await triggerGitHubWorkflow(env, `cron-${scheduledTime}`);
       console.log(`[Cron Trigger] Successfully dispatched GitHub Action update!`);
-    } catch (err: any) {
-      console.error(`[Cron Trigger] Failed to dispatch GitHub Action:`, err?.message);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      console.error(`[Cron Trigger] Failed to dispatch GitHub Action:`, message);
+      throw err;
     }
   },
 

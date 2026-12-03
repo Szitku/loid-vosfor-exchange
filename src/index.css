@@ -134,6 +134,7 @@
 
 :root {
   --gold: #d9bc7e;
+  --text: #e9e8e3;
   --muted: #90918e;
   --line: #292b2b;
   --card-surface: #121617;
@@ -2270,7 +2271,7 @@ input {
     align-items: stretch;
     gap: 24px;
     height: 44px;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;

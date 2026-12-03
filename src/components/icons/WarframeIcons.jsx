@@ -69,6 +69,45 @@ export const WarframeSvgDefs = () => (
           />
         </g>
       </mask>
+
+      {/* Vosfor Resource Gradients */}
+      <radialGradient id="wf-vf-aura" cx="58%" cy="26%" r="48%">
+        <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.45" />
+        <stop offset="45%" stopColor="#06b6d4" stopOpacity="0.2" />
+        <stop offset="85%" stopColor="#0284c7" stopOpacity="0.05" />
+        <stop offset="100%" stopColor="#0284c7" stopOpacity="0" />
+      </radialGradient>
+      <linearGradient id="wf-vf-dust" x1="15%" y1="20%" x2="75%" y2="95%">
+        <stop offset="0%" stopColor="#baa782" />
+        <stop offset="35%" stopColor="#938161" />
+        <stop offset="70%" stopColor="#61523a" />
+        <stop offset="100%" stopColor="#3b3021" />
+      </linearGradient>
+      <linearGradient id="wf-vf-hi" x1="20%" y1="0%" x2="80%" y2="100%">
+        <stop offset="0%" stopColor="#e8ddc5" />
+        <stop offset="100%" stopColor="#baa782" />
+      </linearGradient>
+      <linearGradient id="wf-vf-sh" x1="50%" y1="0%" x2="50%" y2="100%">
+        <stop offset="0%" stopColor="#241d14" />
+        <stop offset="100%" stopColor="#15100a" />
+      </linearGradient>
+      <linearGradient id="wf-vf-smoke" x1="40%" y1="85%" x2="65%" y2="10%">
+        <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.6" />
+        <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.35" />
+        <stop offset="100%" stopColor="#7dd3fc" stopOpacity="0.1" />
+      </linearGradient>
+      <linearGradient id="wf-vf-mid" x1="45%" y1="90%" x2="60%" y2="15%">
+        <stop offset="0%" stopColor="#0891b2" stopOpacity="0.85" />
+        <stop offset="35%" stopColor="#06b6d4" />
+        <stop offset="75%" stopColor="#38bdf8" />
+        <stop offset="100%" stopColor="#a5f3fc" stopOpacity="0.6" />
+      </linearGradient>
+      <linearGradient id="wf-vf-core" x1="50%" y1="95%" x2="55%" y2="20%">
+        <stop offset="0%" stopColor="#38bdf8" />
+        <stop offset="45%" stopColor="#67e8f9" />
+        <stop offset="85%" stopColor="#cffafe" />
+        <stop offset="100%" stopColor="#ffffff" />
+      </linearGradient>
     </defs>
   </svg>
 );
@@ -171,46 +210,6 @@ export const VosforIcon = ({ className = "w-4 h-4", glow = true, ...props }) => 
     className={`inline-block ${className} ${glow ? "drop-shadow-[0_0_6px_rgba(34,211,238,0.7)]" : ""}`}
     {...props}
   >
-    <defs>
-      <radialGradient id="wf-vf-aura" cx="58%" cy="26%" r="48%">
-        <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.45" />
-        <stop offset="45%" stopColor="#06b6d4" stopOpacity="0.2" />
-        <stop offset="85%" stopColor="#0284c7" stopOpacity="0.05" />
-        <stop offset="100%" stopColor="#0284c7" stopOpacity="0" />
-      </radialGradient>
-      <linearGradient id="wf-vf-dust" x1="15%" y1="20%" x2="75%" y2="95%">
-        <stop offset="0%" stopColor="#baa782" />
-        <stop offset="35%" stopColor="#938161" />
-        <stop offset="70%" stopColor="#61523a" />
-        <stop offset="100%" stopColor="#3b3021" />
-      </linearGradient>
-      <linearGradient id="wf-vf-hi" x1="20%" y1="0%" x2="80%" y2="100%">
-        <stop offset="0%" stopColor="#e8ddc5" />
-        <stop offset="100%" stopColor="#baa782" />
-      </linearGradient>
-      <linearGradient id="wf-vf-sh" x1="50%" y1="0%" x2="50%" y2="100%">
-        <stop offset="0%" stopColor="#241d14" />
-        <stop offset="100%" stopColor="#15100a" />
-      </linearGradient>
-      <linearGradient id="wf-vf-smoke" x1="40%" y1="85%" x2="65%" y2="10%">
-        <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.6" />
-        <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.35" />
-        <stop offset="100%" stopColor="#7dd3fc" stopOpacity="0.1" />
-      </linearGradient>
-      <linearGradient id="wf-vf-mid" x1="45%" y1="90%" x2="60%" y2="15%">
-        <stop offset="0%" stopColor="#0891b2" stopOpacity="0.85" />
-        <stop offset="35%" stopColor="#06b6d4" />
-        <stop offset="75%" stopColor="#38bdf8" />
-        <stop offset="100%" stopColor="#a5f3fc" stopOpacity="0.6" />
-      </linearGradient>
-      <linearGradient id="wf-vf-core" x1="50%" y1="95%" x2="55%" y2="20%">
-        <stop offset="0%" stopColor="#38bdf8" />
-        <stop offset="45%" stopColor="#67e8f9" />
-        <stop offset="85%" stopColor="#cffafe" />
-        <stop offset="100%" stopColor="#ffffff" />
-      </linearGradient>
-    </defs>
-
     {/* Ambient Phosphor Cloud Aura */}
     <circle cx="58" cy="26" r="32" fill="url(#wf-vf-aura)" />
 

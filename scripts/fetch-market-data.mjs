@@ -44,6 +44,9 @@ async function fetchWithRetry(url, retries = 4, baseBackoffMs = 2500) {
       });
 
       if (res.status === 429) {
+        if (attempt === retries) {
+          throw new Error(`HTTP 429: ${res.statusText || "Rate limit exceeded"}`);
+        }
         const backoff = baseBackoffMs * attempt;
         console.warn(`\n[Rate limit 429] Backing off for ${backoff}ms (attempt ${attempt}/${retries})...`);
         await delay(backoff);
