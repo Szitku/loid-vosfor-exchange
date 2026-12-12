@@ -31,7 +31,9 @@ export default function UpdateLogModal({
   triggerRef,
 }) {
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [filterTransitions, setFilterTransitions] = useState(0);
   const closeButtonRef = useRef(null);
+  const listRef = useRef(null);
 
   useEffect(() => {
     const previouslyFocused = triggerRef?.current || document.activeElement;
@@ -117,7 +119,13 @@ export default function UpdateLogModal({
               className={`update-log-filter ${selectedCategory === value ? "is-active" : ""}`}
               onClick={() => {
                 playUiClick();
-                setSelectedCategory(value);
+                if (value !== selectedCategory) {
+                  setSelectedCategory(value);
+                  setFilterTransitions((count) => count + 1);
+                  if (listRef.current) {
+                    listRef.current.scrollTop = 0;
+                  }
+                }
               }}
             >
               {label}
@@ -125,18 +133,27 @@ export default function UpdateLogModal({
           ))}
         </div>
 
-        <div className="update-log-list">
-          {visibleEntries.map((entry) => {
-            const meta = CATEGORY_META[entry.category] || CATEGORY_META.feature;
-            const CategoryIcon = meta.Icon;
-            const isLatest = entry.id === LATEST_UPDATE_ID;
-            const isUnread = isLatest && lastSeenId !== entry.id;
+        <div ref={listRef} className="update-log-list">
+          <div
+            key={`${selectedCategory}-${filterTransitions}`}
+            className={`update-log-entries ${filterTransitions > 0 ? "is-animating" : ""}`}
+          >
+            {visibleEntries.map((entry, idx) => {
+              const meta = CATEGORY_META[entry.category] || CATEGORY_META.feature;
+              const CategoryIcon = meta.Icon;
+              const isLatest = entry.id === LATEST_UPDATE_ID;
+              const isUnread = isLatest && lastSeenId !== entry.id;
 
-            return (
-              <article
-                key={entry.id}
-                className={`update-log-entry category-${entry.category}`}
-              >
+              return (
+                <article
+                  key={entry.id}
+                  style={
+                    filterTransitions > 0
+                      ? { animationDelay: `${Math.min(idx, 4) * 25}ms` }
+                      : undefined
+                  }
+                  className={`update-log-entry category-${entry.category}`}
+                >
                 <div className="update-log-entry-meta">
                   <time dateTime={entry.date}>{formatDate(entry.date)}</time>
                   <span className="update-log-version">{entry.version}</span>
@@ -175,8 +192,9 @@ export default function UpdateLogModal({
                   </div>
                 )}
               </article>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

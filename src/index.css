@@ -2210,12 +2210,19 @@ input {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(8, 10, 11, 0.8);
-  backdrop-filter: blur(6px);
+  background: rgba(8, 10, 11, 0.84);
   display: grid;
   place-items: center;
   padding: 20px;
-  animation: closerLookOpen 0.2s ease-out forwards;
+  animation: updateLogBackdropIn 110ms ease-out forwards;
+}
+@keyframes updateLogBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 .update-log-dialog {
   width: min(680px, 100%);
@@ -2225,10 +2232,19 @@ input {
   background: var(--card-surface);
   border: 1px solid #3c3a30;
   border-radius: 8px;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(217, 188, 126, 0.12);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
   overflow: hidden;
+  animation: updateLogDialogIn 130ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes updateLogDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 .update-log-header {
   display: flex;
@@ -2277,11 +2293,31 @@ input {
   color: var(--gold);
 }
 .update-log-list {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  contain: content;
   padding: 20px 24px 24px;
+}
+.update-log-entries {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+.update-log-entries.is-animating .update-log-entry {
+  animation: updateLogFilterIn 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes updateLogFilterIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .update-log-entry {
   position: relative;

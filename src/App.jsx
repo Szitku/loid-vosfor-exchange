@@ -1,13 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import TilesSection from "./components/sections/TilesSection";
+import UpdateLogModal from "./components/sections/UpdateLogModal";
 import { LotusIcon, WarframeSvgDefs } from "./components/icons/WarframeIcons";
 import { LATEST_UPDATE_ID } from "./data/updateLogData";
 import { toggleSound, isSoundEnabled, playUiClick } from "./util/soundEffects";
 import { Volume2, VolumeX, ArrowUpRight, History } from "lucide-react";
-
-const UpdateLogModal = lazy(() =>
-  import("./components/sections/UpdateLogModal"),
-);
 
 const LAST_SEEN_UPDATE_KEY = "loid-exchange:last-seen-update:v1";
 
@@ -246,14 +243,12 @@ export default function App() {
       </footer>
 
       {showUpdateLog && (
-        <Suspense fallback={null}>
-          <UpdateLogModal
-            onClose={() => setShowUpdateLog(false)}
-            onNavigate={handleNavigateFromLog}
-            lastSeenId={modalLastSeenSnapshot}
-            triggerRef={updateLogButtonRef}
-          />
-        </Suspense>
+        <UpdateLogModal
+          onClose={() => setShowUpdateLog(false)}
+          onNavigate={handleNavigateFromLog}
+          lastSeenId={modalLastSeenSnapshot}
+          triggerRef={updateLogButtonRef}
+        />
       )}
     </div>
   );
