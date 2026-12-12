@@ -2,6 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { vosforByArcane } from "../src/data/arcanes/dissolutionData.js";
 import { jadeShadowsArcaneData } from "../src/data/arcanes/jadeShadowsArcaneData.js";
+import {
+  LATEST_UPDATE_ID,
+  UPDATE_CATEGORIES,
+  updateLogEntries,
+} from "../src/data/updateLogData.js";
 import calculateDissolutionValues from "../src/util/calculateDissolutionValues.js";
 import calculatePackValues from "../src/util/calculatePackValues.js";
 import processArcaneSalesData from "../src/util/processArcaneSalesData.js";
@@ -98,5 +103,30 @@ test("jade shadows collection weights sum to 1 and dissolve for 24 vosfor each",
   assert.ok(Math.abs(weightSum - 1) <= 0.001);
   for (const arcane of jadeShadowsArcaneData) {
     assert.equal(vosforByArcane.get(arcane.id), 24);
+  }
+});
+
+test("update log entries are ordered newest-first with unique IDs and valid categories", () => {
+  assert.ok(updateLogEntries.length > 0);
+  assert.equal(LATEST_UPDATE_ID, updateLogEntries[0].id);
+
+  const validCategories = new Set(
+    UPDATE_CATEGORIES.filter((c) => c.value !== "all").map((c) => c.value),
+  );
+  const seenIds = new Set();
+
+  for (let i = 0; i < updateLogEntries.length; i++) {
+    const entry = updateLogEntries[i];
+    assert.ok(!seenIds.has(entry.id), `duplicate entry id: ${entry.id}`);
+    seenIds.add(entry.id);
+    assert.match(entry.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(validCategories.has(entry.category));
+    assert.ok(Array.isArray(entry.changes) && entry.changes.length > 0);
+    if (i > 0) {
+      assert.ok(
+        updateLogEntries[i - 1].date >= entry.date,
+        "entries should be sorted newest-first",
+      );
+    }
   }
 });

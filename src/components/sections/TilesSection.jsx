@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback, lazy, Suspense } from "react";
+import React, { useState, useMemo, useCallback, useEffect, lazy, Suspense } from "react";
 import { tiles } from "../../data/tilesData";
 import HeroSection from "./HeroSection";
 import ExchangeRules from "./ExchangeRules";
@@ -105,6 +105,15 @@ export default function TilesSection({ page, setActiveTab, activeTab }) {
     },
     [strategy, loadTileIfNeeded],
   );
+
+  useEffect(() => {
+    if (page === "collections" && activeTab) {
+      const tile = tiles.find((t) => t.id === activeTab);
+      if (tile) {
+        loadTileIfNeeded(tile);
+      }
+    }
+  }, [page, activeTab, loadTileIfNeeded]);
 
   const {
     collectionsRef,

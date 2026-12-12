@@ -1,8 +1,23 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import TilesSection from "./components/sections/TilesSection";
 import { LotusIcon, WarframeSvgDefs } from "./components/icons/WarframeIcons";
+import { LATEST_UPDATE_ID } from "./data/updateLogData";
 import { toggleSound, isSoundEnabled, playUiClick } from "./util/soundEffects";
-import { Volume2, VolumeX, ArrowUpRight } from "lucide-react";
+import { Volume2, VolumeX, ArrowUpRight, History } from "lucide-react";
+
+const UpdateLogModal = lazy(() =>
+  import("./components/sections/UpdateLogModal"),
+);
+
+const LAST_SEEN_UPDATE_KEY = "loid-exchange:last-seen-update:v1";
+
+function readLastSeenUpdate() {
+  try {
+    return window.localStorage.getItem(LAST_SEEN_UPDATE_KEY) || "";
+  } catch {
+    return "";
+  }
+}
 
 function GithubIcon({ size = 24, className = "", ...props }) {
   return (
@@ -40,6 +55,13 @@ export default function App() {
   const page = useSyncExternalStore(subscribeHash, getPageSnapshot);
   const [activeTab, setActiveTab] = useState("");
   const [soundOn, setSoundOn] = useState(isSoundEnabled());
+  const [showUpdateLog, setShowUpdateLog] = useState(false);
+  const [lastSeenUpdateId, setLastSeenUpdateId] = useState(readLastSeenUpdate);
+  const [modalLastSeenSnapshot, setModalLastSeenSnapshot] = useState("");
+  const updateLogButtonRef = useRef(null);
+
+  const hasUnreadUpdates =
+    Boolean(LATEST_UPDATE_ID) && lastSeenUpdateId !== LATEST_UPDATE_ID;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -49,6 +71,42 @@ export default function App() {
     const newState = toggleSound();
     setSoundOn(newState);
     if (newState) playUiClick();
+  };
+
+  const handleOpenUpdateLog = () => {
+    playUiClick();
+    setModalLastSeenSnapshot(lastSeenUpdateId);
+    setShowUpdateLog(true);
+    if (LATEST_UPDATE_ID && lastSeenUpdateId !== LATEST_UPDATE_ID) {
+      setLastSeenUpdateId(LATEST_UPDATE_ID);
+      try {
+        window.localStorage.setItem(LAST_SEEN_UPDATE_KEY, LATEST_UPDATE_ID);
+      } catch {
+        // Ignore storage failures when private browsing blocks writes.
+      }
+    }
+  };
+
+  const handleNavigateFromLog = (action) => {
+    setShowUpdateLog(false);
+    if (action.page === "dissolver") {
+      window.location.hash = "#/dissolver";
+      return;
+    }
+
+    if (window.location.hash.toLowerCase().startsWith("#/dissolver")) {
+      window.location.hash = "#/collections";
+    }
+    if (action.collectionId) {
+      setActiveTab(action.collectionId);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document
+            .getElementById("collection-detail")
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
   };
 
   return (
@@ -117,6 +175,25 @@ export default function App() {
               <span className="status-dot" /> Community-built
             </span>
             <button
+              ref={updateLogButtonRef}
+              type="button"
+              className="icon-button update-log-trigger"
+              onClick={handleOpenUpdateLog}
+              aria-label={
+                hasUnreadUpdates
+                  ? "Update log (new updates available)"
+                  : "Update log"
+              }
+              aria-haspopup="dialog"
+              aria-expanded={showUpdateLog}
+              title="Update Log"
+            >
+              <History size={17} />
+              {hasUnreadUpdates && (
+                <span className="update-log-dot" aria-hidden="true" />
+              )}
+            </button>
+            <button
               className="icon-button"
               onClick={handleSoundToggle}
               aria-label={
@@ -167,6 +244,17 @@ export default function App() {
         </p>
         <span className="footer-coordinate">SANCTUM ANATOMICA · DEIMOS</span>
       </footer>
+
+      {showUpdateLog && (
+        <Suspense fallback={null}>
+          <UpdateLogModal
+            onClose={() => setShowUpdateLog(false)}
+            onNavigate={handleNavigateFromLog}
+            lastSeenId={modalLastSeenSnapshot}
+            triggerRef={updateLogButtonRef}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
