@@ -11,6 +11,7 @@ import { ostronArcaneData } from "../src/data/arcanes/ostronArcaneData.js";
 import { solarisArcaneData } from "../src/data/arcanes/solarisArcaneData.js";
 import { steelArcaneData } from "../src/data/arcanes/steelArcaneData.js";
 import { hollvaniaArcaneData } from "../src/data/arcanes/hollvaniaArcaneData.js";
+import { jadeShadowsArcaneData } from "../src/data/arcanes/jadeShadowsArcaneData.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,6 +26,7 @@ const allArcanes = [
   ...solarisArcaneData,
   ...steelArcaneData,
   ...hollvaniaArcaneData,
+  ...jadeShadowsArcaneData,
 ];
 
 // Deduplicate IDs

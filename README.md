@@ -48,7 +48,7 @@ Because each pack contains different Arcanes with varied drop weights and volati
   - Multi-column sorting in collection detail: sort by **Weighted Value**, **48h Volume**, **Average Price**, **Drop Weight**, or **Alphabetical** order with asc/desc toggles.
   - Rarity filtering (**All**, **Common**, **Uncommon**, **Rare**, **Legendary**) and real-time text search with instant clearing.
   - Global collection toolbar search across faction, location, and collection tags.
-  - One-click **"Compare all collections"** to batch-fetch and evaluate all 9 packs at once.
+  - One-click **"Compare all collections"** to batch-fetch and evaluate all 10 packs at once.
 - 🔗 **Direct Market Insights & Deep Linking**:
   - Direct one-click links on every Arcane navigate straight to active listings on [warframe.market](https://warframe.market), accompanied by inline 48-hour trade volume, weighted average sales prices, and drop rates.
   - Client-side hash routing (`#/collections` and `#/dissolver`) with instant scroll restoration and URL bookmarking.
@@ -61,7 +61,7 @@ Because each pack contains different Arcanes with varied drop weights and volati
 
 ## 📦 Supported Collections
 
-The calculator supports all 9 Arcane Dissolution packs available from Loid:
+The calculator supports all 10 Arcane Dissolution packs available from Loid:
 
 | Collection | Source / Faction | Key Highlights |
 | :--- | :--- | :--- |
@@ -70,6 +70,7 @@ The calculator supports all 9 Arcane Dissolution packs available from Loid:
 | **Eidolon Collection** | Plains of Eidolon (Quills / Eidolons) | *Arcane Energize, Arcane Grace, Arcane Barrier* |
 | **Holdfasts Collection** | Chrysalith, Zariman Ten Zero | *Molt Augmented, Molt Efficiency, Cascadia Flare* |
 | **Höllvania Collection** | Warframe: 1999 (The Hex) | *Arcane Bellicose, Arcane Camisado, Arcane Escapist* |
+| **Jade Shadows Collection** | Brutus, Uranus (Ascension & Constellations) | *Arcane Battery, Arcane Ice Storm, Secondary Fortifier* |
 | **Necralisk Collection** | Entrati, Deimos | *Residual & Theorem series, Primary Plated Round, Secondary Encumber* |
 | **Ostron Collection** | Cetus, Plains of Eidolon | *Exodia Force, Magus Elevate, Virtuos Shadow* |
 | **Solaris Collection** | Fortuna, Orb Vallis | *Pax Seeker, Pax Charge, Magus Lockdown* |
@@ -189,7 +190,7 @@ flowchart LR
    - Boots an Ubuntu environment with Node.js 22 and executes `node scripts/fetch-market-data.mjs --force`.
    - Uses `peaceiris/actions-gh-pages@v4` to publish updated market statistics directly to the isolated `data` branch without triggering a redeployment or rebuild of the main application.
 3. **Hardened Crawler (`scripts/fetch-market-data.mjs`)**:
-   - Iterates through all unique Arcanes across the 9 dissolution collections (~130 items).
+   - Iterates through all unique Arcanes across the 10 dissolution collections (~139 items).
    - Implements polite rate-limiting with controlled concurrency (batch size of 2 with a 350ms pause, yielding $\approx 2.5\text{ requests/sec}$) to avoid API rate limits.
    - Robust error handling: exponential backoff on HTTP 429 rate limit responses (up to 4 attempts with progressive backoff delays).
    - Trims raw payloads down to essential 48-hour closed trade statistics (`mod_rank`, `volume`, `wa_price`), producing a compact static JSON file (~300 KB).
@@ -322,7 +323,7 @@ loid-vosfor-exchange/
 │   │   ├── icons/                              # Warframe & faction SVG icons
 │   │   └── sections/                           # UI sections (Hero, Cards, Dissolver, Calculator, Toolbar)
 │   ├── data/
-│   │   ├── arcanes/                            # 9 Arcane drop tables, Vosfor yields, rarity enums
+│   │   ├── arcanes/                            # 10 Arcane drop tables, Vosfor yields, rarity enums
 │   │   └── tilesData.js                        # Collection card definitions, themes & icons
 │   ├── hooks/                                  # Custom hooks (market analysis, filter & transition state)
 │   ├── types/

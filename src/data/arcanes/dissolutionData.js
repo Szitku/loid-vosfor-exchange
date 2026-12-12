@@ -3,6 +3,7 @@ import { duviriArcaneData } from "./duviriArcaneData.js";
 import { eidolonArcaneData } from "./eidolonArcaneData.js";
 import { holdfastsArcaneData } from "./holdfastsArcaneData.js";
 import { hollvaniaArcaneData } from "./hollvaniaArcaneData.js";
+import { jadeShadowsArcaneData } from "./jadeShadowsArcaneData.js";
 import { necraliskArcaneData } from "./necraliskArcaneData.js";
 import { ostronArcaneData } from "./ostronArcaneData.js";
 import { solarisArcaneData } from "./solarisArcaneData.js";
@@ -16,6 +17,7 @@ const sources = [
   [eidolonArcaneData, { common: 14, uncommon: 21, rare: 28, legendary: 98 }],
   [holdfastsArcaneData, { rare: 22 }],
   [hollvaniaArcaneData, { rare: 24, legendary: 84 }],
+  [jadeShadowsArcaneData, { rare: 24 }],
   [necraliskArcaneData, { rare: 24 }],
   [ostronArcaneData, { common: 12, uncommon: 18, rare: 24 }],
   [solarisArcaneData, { common: 12, uncommon: 18, rare: 24 }],

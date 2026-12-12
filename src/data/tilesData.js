@@ -4,6 +4,7 @@ import {
   EidolonIcon,
   HoldfastsIcon,
   HollvaniaIcon,
+  JadeShadowsIcon,
   NecraliskIcon,
   OstronIcon,
   SolarisIcon,
@@ -15,6 +16,7 @@ import { duviriArcaneData } from "./arcanes/duviriArcaneData";
 import { eidolonArcaneData } from "./arcanes/eidolonArcaneData";
 import { holdfastsArcaneData } from "./arcanes/holdfastsArcaneData";
 import { hollvaniaArcaneData } from "./arcanes/hollvaniaArcaneData";
+import { jadeShadowsArcaneData } from "./arcanes/jadeShadowsArcaneData";
 import { necraliskArcaneData } from "./arcanes/necraliskArcaneData";
 import { ostronArcaneData } from "./arcanes/ostronArcaneData";
 import { solarisArcaneData } from "./arcanes/solarisArcaneData";
@@ -146,5 +148,19 @@ export const tiles = [
     glowColor: "shadow-[0_0_20px_rgba(139,92,246,0.3)]",
     vosforCost: 200,
     arcanes: hollvaniaArcaneData,
+  },
+  {
+    id: "jade_shadows",
+    label: "Jade Shadows Collection",
+    faction: "Brutus · Uranus",
+    desc: "Ascension & Constellations Arcanes",
+    icon: JadeShadowsIcon,
+    accentColor: "emerald",
+    borderColor: "border-emerald-500/50",
+    activeBg: "from-emerald-950/80 via-slate-900 to-black",
+    tagColor: "bg-emerald-950/80 text-emerald-300 border-emerald-500/40",
+    glowColor: "shadow-[0_0_20px_rgba(16,185,129,0.3)]",
+    vosforCost: 200,
+    arcanes: jadeShadowsArcaneData,
   },
 ];

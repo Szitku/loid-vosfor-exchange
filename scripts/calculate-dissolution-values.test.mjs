@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { vosforByArcane } from "../src/data/arcanes/dissolutionData.js";
+import { jadeShadowsArcaneData } from "../src/data/arcanes/jadeShadowsArcaneData.js";
 import calculateDissolutionValues from "../src/util/calculateDissolutionValues.js";
 import calculatePackValues from "../src/util/calculatePackValues.js";
 import processArcaneSalesData from "../src/util/processArcaneSalesData.js";
@@ -88,4 +90,13 @@ test("processArcaneSalesData keeps average null when no sales are reported", () 
   assert.equal(processed.valuations.maxed.average, null);
   assert.equal(processed.valuations.maxed.volume, 0);
   assert.equal(processed.valuations.maxed.weightedValue, 0);
+});
+
+test("jade shadows collection weights sum to 1 and dissolve for 24 vosfor each", () => {
+  assert.equal(jadeShadowsArcaneData.length, 9);
+  const weightSum = jadeShadowsArcaneData.reduce((sum, a) => sum + a.weight, 0);
+  assert.ok(Math.abs(weightSum - 1) <= 0.001);
+  for (const arcane of jadeShadowsArcaneData) {
+    assert.equal(vosforByArcane.get(arcane.id), 24);
+  }
 });

@@ -609,3 +609,52 @@ export const HollvaniaIcon = ({ className = "w-6 h-6", ...props }) => (
     </g>
   </svg>
 );
+
+// Jade Shadows Emblem (Ascension & Constellations Starburst Cluster)
+export const JadeShadowsIcon = ({ className = "w-6 h-6", ...props }) => (
+  <svg
+    viewBox="0 0 100 100"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    {...props}
+  >
+    <ArcanePackFrame />
+    {/* Jade Shadows Constellations Star Cluster */}
+    <g fill="currentColor" stroke="currentColor" strokeLinecap="round">
+      {/* Top-left minor star */}
+      <circle cx="40" cy="29" r="1.4" stroke="none" />
+      <circle cx="40" cy="29" r="2.8" fill="none" strokeWidth="0.9" opacity="0.85" />
+      <line x1="40" y1="24.5" x2="40" y2="26.2" strokeWidth="1" />
+      <line x1="40" y1="31.8" x2="40" y2="33.5" strokeWidth="1" />
+      <line x1="35.5" y1="29" x2="37.2" y2="29" strokeWidth="1" />
+      <line x1="42.8" y1="29" x2="44.5" y2="29" strokeWidth="1" />
+
+      {/* Top-right star with diagonal trail */}
+      <circle cx="55" cy="26.5" r="2.2" stroke="none" />
+      <circle cx="55" cy="26.5" r="4" fill="none" strokeWidth="1.1" opacity="0.9" />
+      <line x1="55" y1="20.5" x2="55" y2="22.8" strokeWidth="1.2" />
+      <line x1="55" y1="30.2" x2="55" y2="32.5" strokeWidth="1.2" />
+      <line x1="49" y1="26.5" x2="51.3" y2="26.5" strokeWidth="1.2" />
+      <line x1="58.7" y1="26.5" x2="61" y2="26.5" strokeWidth="1.2" />
+      <line x1="51.8" y1="28.6" x2="42" y2="35.2" strokeWidth="1.3" />
+
+      {/* Mid-left star with diagonal trail */}
+      <circle cx="38.5" cy="41.5" r="2.1" stroke="none" />
+      <circle cx="38.5" cy="41.5" r="3.8" fill="none" strokeWidth="1.1" opacity="0.9" />
+      <line x1="38.5" y1="35.8" x2="38.5" y2="38" strokeWidth="1.2" />
+      <line x1="38.5" y1="45" x2="38.5" y2="47.2" strokeWidth="1.2" />
+      <line x1="32.8" y1="41.5" x2="35" y2="41.5" strokeWidth="1.2" />
+      <line x1="42" y1="41.5" x2="44.2" y2="41.5" strokeWidth="1.2" />
+      <line x1="41.6" y1="39.4" x2="49.5" y2="34.2" strokeWidth="1.3" />
+
+      {/* Bottom-right primary diamond star & constellation rays */}
+      <polygon points="57,38 61.5,45 57,52 52.5,45" stroke="none" />
+      <polygon points="50,45 57,41.5 64,45 57,48.5" stroke="none" />
+      <line x1="53.5" y1="47.5" x2="36.5" y2="59" strokeWidth="2.1" />
+      <line x1="53.5" y1="42" x2="46.5" y2="36.2" strokeWidth="1.7" />
+      <line x1="60.5" y1="42.5" x2="66.5" y2="38.5" strokeWidth="1.6" />
+      <line x1="60.5" y1="47.8" x2="66.5" y2="52.2" strokeWidth="1.7" />
+    </g>
+  </svg>
+);
